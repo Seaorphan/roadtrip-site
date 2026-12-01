@@ -13,7 +13,7 @@ m=m.replace('</style>','.top,.head,.chapters,.hint,.note{display:none!important}
 m=m.replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMinYMid slice"')
 vid='' if LIVE else base64.b64encode(open('/private/tmp/claude-501/dummy_film.mp4','rb').read()).decode()
 extra='''
-.wide{display:block;max-width:1700px;margin:0 auto}
+.shell{margin:0 auto}.shell .head,.shell .note{max-width:none}.wide{display:block;max-width:none}
 .left{position:relative;width:100%}
 .stage{position:relative;width:100%;margin:0;background:#000;overflow:hidden}
 .stage>img{display:block;width:100%;height:auto}.stage.ch1>img{visibility:hidden}
@@ -29,7 +29,8 @@ extra='''
 .ch .big{font:600 56px/0.9 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;color:rgba(232,199,119,.9);margin:0 0 auto}.ch.tba .big{color:rgba(232,199,119,.4)}
 .ch .n{margin-top:14px;font-size:11px}.ch h3{font-size:21px;margin:.4em 0 .2em}.ch p{font-size:12px}
 @media(min-width:900px){
- .wide{display:grid;--cap:max(380px,calc(var(--vh,900px) - 200px));--ar:1.34;grid-template-columns:min(calc(100% - 22px - 300px),calc(var(--cap)*var(--ar))) minmax(300px,1fr);gap:22px;padding:0 24px;align-items:stretch}
+ .shell{--cap:max(380px,calc(var(--vh,900px) - 80px));width:min(100%,calc(var(--cap)*1.34 + 22px + 340px + 48px))}
+ .wide{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;max-width:none;padding:0 24px;align-items:stretch}
  .ov{position:absolute;top:14px;left:14px;margin:0;z-index:6;justify-content:flex-start}.ov button{background:rgba(8,10,8,.72);backdrop-filter:blur(4px);font-size:14px;padding:11px 16px}.ov .gold{background:var(--gold)}
  .side{position:relative}.chapters{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;max-width:none}
  .ch{flex:1;min-height:0;padding:0 12px;justify-content:center;container-type:size;overflow:hidden}
@@ -38,6 +39,7 @@ extra='''
 }
 '''
 body='''<div class="top"><span><b>RTR</b> / THE ROAD TRIP REPORT</span><span>DEMO · NOT LIVE</span></div>
+<div class="shell">
 <div class="head"><small>THE JOURNEY</small><h1>Across Ukraine, one film at a time</h1><p>The whole ground the road trip covered, from the Danube delta to the northern border. Each chapter opens its own map when its film is released.</p></div>
 <div class="wide" id="wide">
  <div class="left" id="left">
@@ -53,6 +55,7 @@ body='''<div class="top"><span><b>RTR</b> / THE ROAD TRIP REPORT</span><span>DEM
  </div></div>
 </div>
 <div class="note">Demo build. No cookies, no tracking, no adverts.</div>
+</div>
 '''%(img,vid)
 if LIVE:
     body=body.replace('<div class="top"><span><b>RTR</b> / THE ROAD TRIP REPORT</span><span>DEMO · NOT LIVE</span></div>\n','').replace('Demo build. No cookies','No cookies')
