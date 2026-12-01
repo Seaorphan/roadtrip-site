@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Road Trip Report — demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e0c;--cream:#f6eed8;--gold:#e8c777;--muted:#a39a84;--line:#9fdcff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-size:13px;letter-spacing:.18em;color:var(--muted)}
+.top b{color:var(--gold);letter-spacing:.2em}
+.stage{position:relative;width:min(100%,1600px);margin:0 auto;aspect-ratio:16/9;background:#000;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.head{max-width:1600px;margin:0 auto;padding:6px 24px 14px}
+.head small{display:block;font-size:12px;letter-spacing:.32em;color:var(--gold);margin-bottom:.35em}
+.head h1{margin:0;font:600 clamp(26px,4vw,52px)/1.05 'Cormorant Garamond',Georgia,serif;font-style:italic}
+.ctrl{position:absolute;right:2.5%;bottom:5%;display:flex;gap:10px;align-items:center}
+.btn{background:rgba(10,14,12,.6);color:var(--cream);border:1px solid rgba(232,199,119,.6);border-radius:30px;padding:9px 18px;font:600 13px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.btn:hover{background:rgba(232,199,119,.25)}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0}
+.lbl{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;fill:#fff3d4;paint-order:stroke;stroke:rgba(30,15,0,.75);stroke-width:5px;stroke-linejoin:round;opacity:0;transition:opacity .9s}
+.lbl.on{opacity:1}
+.dot{opacity:0;transition:opacity .9s}.dot.on{opacity:1}
+.chapters{max-width:1600px;margin:28px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.ch{border:1px solid rgba(232,199,119,.35);border-radius:10px;padding:16px;min-height:132px;background:rgba(255,255,255,.03);position:relative}
+.ch.open{border-color:var(--gold);background:rgba(232,199,119,.08);cursor:pointer}
+.ch.open:hover{background:rgba(232,199,119,.16)}
+.ch .n{font-size:11px;letter-spacing:.25em;color:var(--gold)}
+.ch h3{margin:.5em 0 .3em;font:600 22px 'Cormorant Garamond',Georgia,serif;font-style:italic}
+.ch p{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.ch.locked{opacity:.55}
+.ch.locked .n::after{content:"  ·  COMING SOON";color:var(--muted)}
+.note{max-width:1600px;margin:18px auto 40px;padding:0 24px;color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:820px){.chapters{grid-template-columns:1fr 1fr}.lbl{font-size:50px!important}.ctrl{right:3%;bottom:4%}.top{padding:12px 16px}}
+@media(max-width:520px){.chapters{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><span><b>RTR</b> / THE ROAD TRIP REPORT</span><span>DEMO · NOT LIVE</span></div>
+<div class="head"><small>CHAPTER 1 · PREVIEW</small><h1>Vylkove <span style="opacity:.7">to</span> Kherson</h1></div>
+<div class="stage" id="stage">
+  <img alt="Aerial map of the north-western Black Sea coast" src="data:image/jpeg;base64,__IMG__">
+  <svg id="svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <path id="route" fill="none" stroke="#9fdcff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+    <path id="tip" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <g id="arrows"></g><g id="towns"></g>
+    <circle id="head" r="9" fill="#fff" filter="url(#glow)" opacity="0"/><circle id="ring" r="16" fill="none" stroke="#bfe9ff" stroke-width="2" opacity="0"/>
+  </svg>
+    <div class="ctrl"><button class="btn" id="replay">↻ Replay</button></div>
+  <div class="bar" id="bar"></div>
+</div>
+<div class="chapters">
+  <div class="ch open" id="ch1"><div class="n">CHAPTER 1</div><h3>Vylkove → Kharkiv</h3><p>Through Moldova, the Black Sea coast and the south. Preview shown to Kherson.</p></div>
+  <div class="ch locked"><div class="n">CHAPTER 2</div><h3>To be announced</h3><p>Unlocks when the film is released.</p></div>
+  <div class="ch locked"><div class="n">CHAPTER 3</div><h3>To be announced</h3><p>Unlocks when the film is released.</p></div>
+  <div class="ch locked"><div class="n">CHAPTER 4</div><h3>To be announced</h3><p>Unlocks when the film is released.</p></div>
+  <div class="ch locked"><div class="n">CHAPTER 5</div><h3>To be announced</h3><p>Unlocks when the film is released.</p></div>
+</div>
+<div class="note">Demo build. The map is painted from real terrain and roads; the route follows real roads where the data allows. No cookies, no tracking, no adverts.</div>
+<script>
+const D=__DATA__;
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const route=$('route'),tip=$('tip'),head=$('head'),ring=$('ring'),bar=$('bar');
+route.setAttribute('d','M'+D.poly.map(p=>p[0]+' '+p[1]).join(' L'));
+const L=route.getTotalLength();route.style.strokeDasharray=L;route.style.strokeDashoffset=L;tip.setAttribute('d',route.getAttribute('d'));const TIP=150;tip.style.strokeDasharray=TIP+' '+(L*2);tip.style.strokeDashoffset=TIP;
+// arrows
+const arrowEls=D.arrows.map(a=>{const g=document.createElementNS(NS,'g');const ang=Math.atan2(a.dy,a.dx)*180/Math.PI;g.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${ang})`);g.style.opacity=0;g.style.transition='opacity .6s';
+ const t=document.createElementNS(NS,'path');t.setAttribute('d','M11 0 L-8 7.5 L-3 0 L-8 -7.5 Z');t.setAttribute('fill','#eaf8ff');t.setAttribute('filter','url(#glow)');g.appendChild(t);$('arrows').appendChild(g);return g});
+// towns
+const townEls=D.stops.map(s=>{const g=document.createElementNS(NS,'g');
+ const d=document.createElementNS(NS,'circle');d.setAttribute('cx',s.x);d.setAttribute('cy',s.y);d.setAttribute('r',s.name==='Vylkove'?9:6);d.setAttribute('fill','#fff7e0');d.setAttribute('stroke','#e8c777');d.setAttribute('stroke-width','3');d.setAttribute('class','dot');d.setAttribute('filter','url(#glow)');
+ const t=document.createElementNS(NS,'text');t.setAttribute('x',s.x+s.ox);t.setAttribute('y',s.y+s.oy);t.setAttribute('text-anchor','middle');t.setAttribute('class','lbl');t.setAttribute('font-size',s.size+8);t.textContent=s.name;
+ g.appendChild(d);g.appendChild(t);$('towns').appendChild(g);return {d,t}});
+// timeline: travel, pause at each stop, hold
+const LEAD=1.2,PAUSE=1.7,HOLD=3.0,TRAVEL=17;
+const stops=D.stops.map(s=>s.f);const seg=[];let tot=0;for(let i=0;i<stops.length-1;i++){seg.push(stops[i+1]-stops[i]);tot+=stops[i+1]-stops[i]}
+const ev=[];let tt=LEAD;for(let i=0;i<seg.length;i++){const dt=Math.max(1.4,TRAVEL*seg[i]/tot);ev.push([tt,tt+dt,stops[i],stops[i+1]]);tt+=dt+(i<seg.length-1?PAUSE:0)}
+const DUR=tt+HOLD;const arrive=[LEAD,...ev.map(e=>e[1])];
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+function headFrac(t){if(t<LEAD)return null;for(const [a,b,f0,f1] of ev){if(t<a)return f0;if(t<=b)return f0+(f1-f0)*ease((t-a)/(b-a))}return 1}
+let t0=null,raf=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(t){const h=headFrac(t);
+ if(h===null){route.style.strokeDashoffset=L;tip.style.opacity=0;head.style.opacity=0;ring.style.opacity=0}
+ else{const len=h*L;route.style.strokeDashoffset=L-len;const p=route.getPointAtLength(len);
+  const s=Math.min(len,TIP);tip.style.strokeDasharray=s+' '+(L*2);tip.style.strokeDashoffset=-(len-s);tip.style.opacity=1;
+  head.setAttribute('cx',p.x);head.setAttribute('cy',p.y);head.style.opacity=1;head.setAttribute('r',9+2.5*Math.sin(t*5));
+  ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y);ring.setAttribute('r',16+6*((t*1.3)%1));ring.style.opacity=0.7*(1-((t*1.3)%1))}
+ D.arrows.forEach((a,i)=>{arrowEls[i].style.opacity=(h!==null&&h>a.f+0.006)?1:0});
+ townEls.forEach((e,i)=>{const on=t>=arrive[i]-0.4;e.d.classList.toggle('on',on);e.t.classList.toggle('on',on)});
+ bar.style.width=Math.min(100,t/DUR*100)+'%'}
+function frame(ts){if(t0===null)t0=ts;const t=(ts-t0)/1000;paint(Math.min(t,DUR));if(t<DUR)raf=requestAnimationFrame(frame);else{head.style.opacity=0;ring.style.opacity=0;tip.style.opacity=0;route.style.opacity=.85}}
+function play(){cancelAnimationFrame(raf);t0=null;route.style.opacity=.72;if(reduce){paint(DUR);head.style.opacity=0;return}raf=requestAnimationFrame(frame)}
+$('replay').onclick=play;$('ch1').onclick=()=>{$('stage').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(play,500)};
+let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.55}).observe($('stage'));
+</script></body></html>
