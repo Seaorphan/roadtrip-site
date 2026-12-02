@@ -33,7 +33,7 @@ extra='''
  .wide{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;max-width:none;padding:0 24px;align-items:stretch}
  .ov{position:absolute;top:14px;left:14px;margin:0;z-index:6;justify-content:flex-start}.ov button{background:rgba(8,10,8,.72);backdrop-filter:blur(4px);font-size:14px;padding:11px 16px}.ov .gold{background:var(--gold)}
  .side{position:relative}.chapters{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;max-width:none}
- .ch{flex:1;min-height:0;padding:0 12px;justify-content:center;container-type:size;overflow:hidden}
+ .ch{flex:0 0 calc((100% - 48px)/5);min-height:0;padding:0 12px;justify-content:center;container-type:size;overflow:hidden}
  .ch .big{font-size:max(22px,30cqh);line-height:.85;margin:0}.ch .n{margin-top:3cqh;font-size:max(9px,8.5cqh);line-height:1}.ch h3{margin:.15em 0 0;font-size:max(15px,17cqh);line-height:1.05}.ch p{margin:1.5cqh 0 0;font-size:max(9px,8.5cqh);line-height:1.1}
  @container (max-height:120px){.ch p{display:none}.ch .big{font-size:max(20px,26cqh)}}
 }
@@ -47,11 +47,8 @@ body='''<div class="top"><span><b>RTR</b> / THE ROAD TRIP REPORT</span><span>DEM
   <div class="ov" id="ov"><button id="back">&larr; Whole map</button><button class="gold" id="wbtn">&#9654; Watch the Chapter 1 film</button></div>
  </div>
  <div class="side"><div class="chapters">
-  <div class="ch open" id="c1"><div class="big">1</div><div class="n">CHAPTER 1</div><h3>Vylkove to Kherson</h3><p>Click to open the map</p></div>
-  <div class="ch tba"><div class="big">2</div><div class="n">CHAPTER 2</div><h3>To be announced</h3><p>&nbsp;</p></div>
-  <div class="ch tba"><div class="big">3</div><div class="n">CHAPTER 3</div><h3>To be announced</h3><p>&nbsp;</p></div>
-  <div class="ch tba"><div class="big">4</div><div class="n">CHAPTER 4</div><h3>To be announced</h3><p>&nbsp;</p></div>
-  <div class="ch tba"><div class="big">5</div><div class="n">CHAPTER 5</div><h3>To be announced</h3><p>&nbsp;</p></div>
+  <div class="ch open" id="c1"><div class="big">1</div><div class="n">CHAPTER 1</div><h3>Coming soon</h3><p>Click to open the map</p></div>
+  <div class="ch tba"><div class="big">2</div><div class="n">CHAPTER 2</div><h3>Up next</h3><p>Opens once its film is released.</p></div>
  </div></div>
 </div>
 <div class="note">Demo build. No cookies, no tracking, no adverts.</div>
@@ -60,7 +57,7 @@ body='''<div class="top"><span><b>RTR</b> / THE ROAD TRIP REPORT</span><span>DEM
 if LIVE:
     body=body.replace('<div class="top"><span><b>RTR</b> / THE ROAD TRIP REPORT</span><span>DEMO · NOT LIVE</span></div>\n','').replace('Demo build. No cookies','No cookies')
     body=re.sub(r'<iframe id="mapframe".*?</div></div>\n  <div class="ov".*?</div>\n',  '</div>\n', body, flags=re.S)
-    body=body.replace('<div class="ch open" id="c1"><div class="big">1</div><div class="n">CHAPTER 1</div><h3>Vylkove to Kherson</h3><p>Click to open the map</p></div>','<div class="ch soon" id="c1"><div class="big">1</div><div class="n">CHAPTER 1</div><h3>Coming soon</h3><p>Opens when the film is released.</p></div>')
+    body=body.replace('<div class="ch open" id="c1"><div class="big">1</div><div class="n">CHAPTER 1</div><h3>Coming soon</h3><p>Click to open the map</p></div>','<div class="ch soon" id="c1"><div class="big">1</div><div class="n">CHAPTER 1</div><h3>Coming soon</h3><p>Opens when the film is released.</p></div>')
 js='''<script>
 var MAP=%s;
 function $(i){return document.getElementById(i)}
